@@ -1,0 +1,42 @@
+{
+  "source": "real",
+  "e4": {
+    "persistence": {
+      "predicted_good": 15193,
+      "realized_good": 15226,
+      "tp": 15023,
+      "precision": 0.9888,
+      "recall": 0.9867
+    },
+    "physics_lower": {
+      "predicted_good": 0,
+      "realized_good": 15226,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "physics_mean": {
+      "predicted_good": 19665,
+      "realized_good": 15226,
+      "tp": 15047,
+      "precision": 0.7652,
+      "recall": 0.9882
+    },
+    "prophet_lower": {
+      "predicted_good": 8016,
+      "realized_good": 15226,
+      "tp": 7403,
+      "precision": 0.9235,
+      "recall": 0.4862
+    }
+  },
+  "e5": {
+    "jobs_needing_deferral": 40,
+    "run_now_sla_met_rate": 0.0,
+    "give_up_sla_met_rate": 0.0,
+    "defer_sla_met_rate": 0.0,
+    "oracle_sla_met_rate": 0.025,
+    "defer_median_wait_min_when_deferred": null,
+    "oracle_median_wait_min_when_waited": 45.0
+  }
+}

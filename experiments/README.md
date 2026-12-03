@@ -136,6 +136,18 @@ calibration-cycle lower bound 1.00/0.01; Prophet lower bound 0.87/0.54. Deferral
 for 3/12/24 h deadlines (`results/e5_deadlines_real.json`). IBM stopped publishing calibrations on 13 Nov
 (~17:20 UTC) and resumed on 18 Nov. Figure: `fig_e4_real_history.py`.
 
+**Full real history to 3 Dec 2026 (the negative result holds).** `python e4_e5_forecast_deferral.py --source real
+--metric tq --tag _real_tq_ate0312` (also `--metric qubit_fidelity --tag _real_qubit_fidelity_ate0312`), with no
+`--until`: 28 Oct–3 Dec 2026 (~35.7 days, including the 13–18 Nov gap when IBM published no calibrations; the
+gap is not scored). Quality = 1 − mean 2Q error: persistence 0.97/0.97 (precision/recall), calibration-cycle lower
+bound 1.00/0.01, Prophet lower bound 0.89/0.50. Deferral meets the SLA for 0% of the 55 jobs that failed at
+arrival; the oracle reaches 5.5%. Reported mean qubit fidelity: persistence 0.99/0.99, Prophet 0.92/0.49, deferral
+0% (oracle 2.5% of 40 jobs). The 2Q-error series changed 27 (Fez), 28 (Kingston) and 31 (Marrakesh) times, about
+0.8 per day; roughly 70% of the changes carry a calibration time between 20:00 and 04:00 (UTC−3). Same picture as
+the 13 Nov cut (`*_real_tq.json`) and the 25 Nov run (`*_ate2511`): calibrations change too rarely and too
+irregularly for forecast-based deferral to beat running on the current calibration. Outputs
+`results/*_ate0312.*` and `results/*_ate2511.*`; raw polls in `data/real_history/*.csv`.
+
 ### E8: training-free estimate vs a learned predictor
 `python e8_learned_baseline.py --boot 500 --seed 0` (offline). Gradient-boosted models on circuit + device
 features vs our estimate, same out-of-fold rows; random, leave-one-device-out (strict) and leave-one-topology-out
